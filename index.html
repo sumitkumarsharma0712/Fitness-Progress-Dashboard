@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Progress Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">FitJourney</div>
+        <span>Holistic Health Dashboard</span>
+      </div>
+      <div class="top-summary">
+        <div class="mini-card">Steps today<span id="summarySteps">12,450</span></div>
+        <div class="mini-card">Hydration<span id="summaryHydration">2.3L</span></div>
+        <div class="mini-card">Sleep score<span id="summarySleep">88</span></div>
+      </div>
+      <div class="profile-actions">
+        <button class="ghost-btn">Sync Now</button>
+        <button class="primary-btn">Log Workout</button>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div class="hero-card goal-card">
+        <h2>Current Goal</h2>
+        <p>Lean muscle gain with balanced recovery</p>
+        <div class="progress-bar"><span id="goalProgress" style="width: 64%"></span></div>
+        <div class="progress-meta"><span>64% complete</span><span>Target: 6 weeks</span></div>
+      </div>
+      <div class="hero-card insight-card">
+        <h2>AI Insight</h2>
+        <p id="aiInsight">Your recovery score is strongest after Wednesday runs. Increase sleep consistency to optimize muscle growth.</p>
+        <div class="hero-media">
+          <img src="ChatGPT%20Image%20Jun%207,%202026,%2001_36_54%20AM.png" alt="Fitness activity preview" />
+        </div>
+      </div>
+      <div class="hero-card score-grid">
+        <div class="score-card">
+          <span>Recovery</span>
+          <strong id="recoveryScore">82</strong>
+        </div>
+        <div class="score-card">
+          <span>Nutrition</span>
+          <strong id="nutritionScore">91</strong>
+        </div>
+        <div class="score-card">
+          <span>Sync</span>
+          <strong id="syncScore">99</strong>
+        </div>
+      </div>
+    </section>
+
+    <main class="dashboard-grid">
+      <section class="panel workout-panel">
+        <div class="panel-header"><h3>Workout Overview</h3><button class="ghost-btn" onclick="toggleWorkoutRange()">Last 7 Days</button></div>
+        <div class="stat-grid">
+          <div class="stat-card"><span>Sessions</span><strong id="workoutSessions">8</strong></div>
+          <div class="stat-card"><span>Calories Burned</span><strong id="burnedCalories">1,820</strong></div>
+          <div class="stat-card"><span>Top PR</span><strong id="topPR">225 lb Deadlift</strong></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Strength Progress</div>
+          <div class="bar-chart" id="strengthChart"></div>
+        </div>
+      </section>
+
+      <section class="panel biometric-panel">
+        <div class="panel-header"><h3>Biometric Readiness</h3><button class="ghost-btn" onclick="showSleepTip()">Recovery Tip</button></div>
+        <div class="stat-grid">
+          <div class="stat-card"><span>Readiness Score</span><strong id="readinessScore">78</strong></div>
+          <div class="stat-card"><span>HRV</span><strong id="hrvValue">72 ms</strong></div>
+          <div class="stat-card"><span>Sleep Debt</span><strong id="sleepDebt">1.4 hrs</strong></div>
+        </div>
+        <div class="heatmap-card">
+          <div class="chart-title">Muscle Fatigue Heatmap</div>
+          <div class="heatmap-placeholder">Glutes + hamstrings showing elevated fatigue from last 2 sessions.</div>
+        </div>
+      </section>
+
+      <section class="panel body-panel">
+        <div class="panel-header"><h3>Body Metrics</h3><button class="ghost-btn" onclick="toggleMetricRange()">30 Days</button></div>
+        <div class="metric-cards">
+          <div class="metric-card"><span>Weight</span><strong id="weightMetric">72.8 kg</strong></div>
+          <div class="metric-card"><span>BMI</span><strong id="bmiMetric">22.7</strong></div>
+          <div class="metric-card"><span>Body Fat</span><strong id="fatMetric">17.5%</strong></div>
+        </div>
+        <div class="trend-chart">
+          <strong>Trend</strong>
+          <div class="trend-bars" id="bodyTrendChart"></div>
+        </div>
+      </section>
+
+      <section class="panel nutrition-panel">
+        <div class="panel-header"><h3>Nutrition & Hydration</h3><button class="ghost-btn" onclick="logMeal()">Smart Log</button></div>
+        <div class="nutrition-summary">
+          <div class="nutrition-item"><span>Calories</span><strong id="caloriesCount">1,840 / 2,200</strong></div>
+          <div class="nutrition-item"><span>Protein</span><strong id="proteinCount">132g</strong></div>
+          <div class="nutrition-item"><span>Carbs</span><strong id="carbsCount">210g</strong></div>
+          <div class="nutrition-item"><span>Fats</span><strong id="fatsCount">68g</strong></div>
+        </div>
+        <div class="macro-chart">
+          <span>Macro Split</span>
+          <div class="macro-bars">
+            <div><strong>Protein</strong><span style="width: 35%"></span></div>
+            <div><strong>Carbs</strong><span style="width: 50%"></span></div>
+            <div><strong>Fats</strong><span style="width: 15%"></span></div>
+          </div>
+        </div>
+        <div class="hydration-widget">
+          <span>Hydration</span>
+          <div class="hydration-ring"><span>2.3 L / 3.0 L</span></div>
+        </div>
+      </section>
+
+      <section class="panel sleep-panel">
+        <div class="panel-header"><h3>Sleep & Recovery</h3><button class="ghost-btn" onclick="showSleepTip()">Recovery Tip</button></div>
+        <div class="sleep-summary">
+          <div class="sleep-item"><span>Last night</span><strong id="sleepDuration">7h 42m</strong></div>
+          <div class="sleep-item"><span>Quality</span><strong id="sleepQuality">88%</strong></div>
+          <div class="sleep-item"><span>HRV</span><strong id="hrvValue">72 ms</strong></div>
+        </div>
+        <div class="sleep-chart">
+          <span>Sleep Stages</span>
+          <div class="sleep-stages">
+            <div class="stage deep"><small>Deep</small></div>
+            <div class="stage rem"><small>REM</small></div>
+            <div class="stage light"><small>Light</small></div>
+            <div class="stage awake"><small>Awake</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel sync-panel">
+        <div class="panel-header"><h3>Wearables & Sync</h3><button class="ghost-btn" onclick="simulateSync()">Refresh</button></div>
+        <div class="app-list">
+          <div class="app-item connected"><span>Strava</span><small>Synced 3m ago</small></div>
+          <div class="app-item connected"><span>Fitbit</span><small>Synced 5m ago</small></div>
+          <div class="app-item"><span>Garmin</span><small>Sync scheduled</small></div>
+          <div class="app-item"><span>Oura</span><small>Synced today</small></div>
+        </div>
+        <div class="live-summary">
+          <div><span>Heart Zone</span><strong>Fat burn</strong></div>
+          <div><span>Active</span><strong>52 min</strong></div>
+          <div><span>Steps</span><strong>12,450</strong></div>
+        </div>
+      </section>
+
+      <section class="panel exercise-panel">
+        <div class="panel-header"><h3>Exercise Routine</h3><button class="ghost-btn" onclick="resetRoutine()">Reset</button></div>
+        <div class="exercise-categories">
+          <div class="category-card cardio-card">
+            <h4>Cardio</h4>
+            <p>Running, cycling, swimming & jump rope for heart health.</p>
+          </div>
+          <div class="category-card strength-card">
+            <h4>Strength</h4>
+            <p>Deadlifts, squats, bench press & arm lifts for muscle gain.</p>
+          </div>
+          <div class="category-card bodyweight-card">
+            <h4>Bodyweight</h4>
+            <p>Push-ups, pull-ups, planks & lunges for mobility and stability.</p>
+          </div>
+          <div class="category-card hiit-card">
+            <h4>HIIT</h4>
+            <p>Burpees, mountain climbers, jumping jacks for intense intervals.</p>
+          </div>
+          <div class="category-card mobility-card">
+            <h4>Flexibility</h4>
+            <p>Yoga, pilates & stretching for recovery and balance.</p>
+          </div>
+        </div>
+        <div class="routine-overview">
+          <div class="routine-status">
+            <div class="routine-metric"><span>Phase</span><strong id="routinePhase">Ready</strong></div>
+            <div class="routine-metric"><span>Current</span><strong id="currentExercise">Jump Rope</strong></div>
+            <div class="routine-metric"><span>Timer</span><strong id="routineTimer">00:00</strong></div>
+            <div class="routine-metric"><span>Next</span><strong id="nextExercise">Cycling</strong></div>
+          </div>
+          <div class="routine-actions">
+            <button class="primary-btn" onclick="startRoutine()">Start Routine</button>
+            <button class="ghost-btn" onclick="skipExercise()">Skip</button>
+          </div>
+        </div>
+        <div class="exercise-grid" id="exerciseList"></div>
+      </section>
+      <section class="panel ai-video-panel">
+        <div class="panel-header"><h3>AI Video Coach</h3><button class="ghost-btn" onclick="shuffleAiVideo()">Refresh</button></div>
+        <div class="ai-video-grid" id="aiVideoList"></div>
+      </section>
+
+      <section class="panel goals-panel">
+        <div class="panel-header"><h3>Goals & Milestones</h3><button class="ghost-btn" onclick="unlockBadge()">Claim Badge</button></div>
+        <div class="goal-list">
+          <div class="goal-item"><strong>Lose 3 kg</strong><span>2.1 kg completed</span><div class="goal-bar"><span style="width: 70%"></span></div></div>
+          <div class="goal-item"><strong>Run 5k in < 28m</strong><span>Current best 27:40</span><div class="goal-bar"><span style="width: 92%"></span></div></div>
+          <div class="goal-item"><strong>8 days hydration streak</strong><span>6 days achieved</span><div class="goal-bar"><span style="width: 75%"></span></div></div>
+        </div>
+      </section>
+
+      <section class="panel analytics-panel">
+        <div class="panel-header"><h3>Advanced Analytics</h3><button class="ghost-btn" onclick="exportReport('PDF')">Export</button></div>
+        <div class="analytics-grid">
+          <div class="analytics-card"><span>Calorie Balance</span><strong>+180 kcal</strong></div>
+          <div class="analytics-card"><span>1RM Estimate</span><strong id="oneRmEstimate">235 lb</strong></div>
+          <div class="analytics-card"><span>Predicted Goal</span><strong id="predictedGoal">Target in 4 weeks</strong></div>
+          <div class="analytics-card"><span>Sleep Debt</span><strong id="sleepDebtCard">1.4 hrs</strong></div>
+        </div>
+      </section>
+
+      <section class="panel community-panel">
+        <div class="panel-header"><h3>Community & Sharing</h3><button class="ghost-btn" onclick="shareReport()">Share</button></div>
+        <div class="community-list">
+          <div class="community-item"><span>Trainer</span><strong>Dr. Meera</strong><small>Has access to your weekly report</small></div>
+          <div class="community-item"><span>Challenge</span><strong>Lean Strong Squad</strong><small>Top 15 / 120</small></div>
+          <div class="community-item"><span>Leaderboard</span><strong>#3</strong><small>Previous rank #5</small></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
